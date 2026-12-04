@@ -1,0 +1,136 @@
+ETAPA 2 — SIMULAÇÃO DE MONTE CARLO (estática)
+==============================================================================
+
+EL-2 / espaçamento 50 m
+  alcance de negação (Etapa 1) ....... 3.01 km
+  P(conexo) = 0,90 em ............... 5.75 km
+  P(conexo) = 0,50 em ............... 4.14 km
+  P(conexo) = 0,10 em ............... 3.10 km
+  largura da transição (0,90 a 0,10)  2.65 km
+
+EL-3 / espaçamento 50 m
+  alcance de negação (Etapa 1) ....... 3.01 km
+  P(conexo) = 0,90 em ............... 5.75 km
+  P(conexo) = 0,50 em ............... 4.14 km
+  P(conexo) = 0,10 em ............... 3.10 km
+  largura da transição (0,90 a 0,10)  2.65 km
+
+EL-2 / espaçamento 200 m
+  alcance de negação (Etapa 1) ....... 12.05 km
+  P(conexo) = 0,90 em ............... 23.19 km
+  P(conexo) = 0,50 em ............... 16.75 km
+  P(conexo) = 0,10 em ............... 12.52 km
+  largura da transição (0,90 a 0,10)  10.66 km
+
+EL-3 / espaçamento 200 m
+  alcance de negação (Etapa 1) ....... 12.05 km
+  P(conexo) = 0,90 em ............... 23.23 km
+  P(conexo) = 0,50 em ............... 16.76 km
+  P(conexo) = 0,10 em ............... 12.53 km
+  largura da transição (0,90 a 0,10)  10.70 km
+
+EL-2 / espaçamento 500 m
+  alcance de negação (Etapa 1) ....... 30.14 km
+  P(conexo) = 0,90 em ............... não atingido
+  P(conexo) = 0,50 em ............... não atingido
+  P(conexo) = 0,10 em ............... 31.33 km
+  ATENÇÃO: a transição é truncada pelo horizonte de rádio (31.8 km).
+           Além dele não há visada e a negação é impossível por geometria.
+
+EL-3 / espaçamento 500 m
+  alcance de negação (Etapa 1) ....... 27.44 km
+  P(conexo) = 0,90 em ............... não atingido
+  P(conexo) = 0,50 em ............... 32.15 km
+  P(conexo) = 0,10 em ............... 27.81 km
+  ATENÇÃO: a transição é truncada pelo horizonte de rádio (34.2 km).
+           Além dele não há visada e a negação é impossível por geometria.
+
+Convergência — EL-3, espaçamento 50 m, d = 4.12 km
+     100 rodadas : P = 0.4500  ±0.0975
+     500 rodadas : P = 0.4580  ±0.0437
+    1000 rodadas : P = 0.4810  ±0.0310
+    2000 rodadas : P = 0.4985  ±0.0219
+    5000 rodadas : P = 0.4906  ±0.0139
+   10000 rodadas : P = 0.4893  ±0.0098
+   20000 rodadas : P = 0.4917  ±0.0069
+   60000 rodadas : P = 0.4934  ±0.0040
+
+Convergência — EL-3, espaçamento 200 m, d = 16.85 km
+     100 rodadas : P = 0.4900  ±0.0980
+     500 rodadas : P = 0.4980  ±0.0438
+    1000 rodadas : P = 0.5100  ±0.0310
+    2000 rodadas : P = 0.5200  ±0.0219
+    5000 rodadas : P = 0.5110  ±0.0139
+   10000 rodadas : P = 0.5072  ±0.0098
+   20000 rodadas : P = 0.5083  ±0.0069
+   60000 rodadas : P = 0.5105  ±0.0040
+
+Convergência — EL-3, espaçamento 500 m, d = 32.14 km
+     100 rodadas : P = 0.4900  ±0.0980
+     500 rodadas : P = 0.4880  ±0.0438
+    1000 rodadas : P = 0.4960  ±0.0310
+    2000 rodadas : P = 0.5070  ±0.0219
+    5000 rodadas : P = 0.4996  ±0.0139
+   10000 rodadas : P = 0.4964  ±0.0098
+   20000 rodadas : P = 0.4973  ±0.0069
+   60000 rodadas : P = 0.4990  ±0.0040
+
+==========================================================================
+ESCADA DE CRITÉRIOS DE NEGAÇÃO
+EL-3 · espaçamento 200 m · interferidor J-C
+
+Perder a conectividade NÃO equivale a silenciar o swarm. Um USV
+destacado, com os outros três ainda coordenados, continua sendo
+ameaça para quem emprega o interferidor. Grada-se, por isso, a
+negação pelo tamanho do maior grupo mutuamente alcançável.
+
+Distância (km) em que a estrutura AINDA sobrevive com a
+probabilidade indicada:
+
+  estrutura remanescente               P=0,50   P=0,10   P=0,01
+  swarm íntegro (quatro juntos)         16.76    12.53    10.06
+  algum trio (três ou mais juntos)      13.19    10.14     8.20
+  alguma dupla (dois ou mais juntos)    11.41     8.58     6.77
+
+  silêncio completo, com probabilidade   P=0,50   P=0,90   P=0,99
+  todos os USVs isolados                11.41     8.58     6.77
+
+  LEITURA. O trabalho não pode oferecer um número único de
+  alcance de negação sem declarar a qual critério ele responde:
+  as distâncias diferem em vários quilômetros. Adota-se a perda
+  de conectividade como critério principal, por ser o da fonte
+  (posto da matriz de incidência igual a n−1) e por ser o que
+  define swarm. Registra-se, porém, que nessa distância ainda
+  sobrevive trio coordenado em parcela apreciável dos casos, e
+  que o silêncio completo exige aproximação bem maior.
+
+==========================================================================
+SENSIBILIDADE À VARIABILIDADE DE PROPAGAÇÃO
+EL-3 · espaçamento 200 m · interferidor J-C
+A variabilidade é o único parâmetro sem fonte documental e o de
+maior influência. O caso sigma = 0 reproduz a Etapa 1.
+Malha de 401 pontos, 60000 rodadas por ponto;
+cruzamentos obtidos por interpolação linear entre pontos vizinhos.
+
+    sigma |    P=0,90    P=0,50    P=0,10 |  transição
+      0 dB |    12.11    12.02    11.95 |      0.16 
+      1 dB |    14.85    13.32    12.08 |      2.77 
+      2 dB |    18.59    14.94    12.30 |      6.28 
+      3 dB |    23.23    16.76    12.53 |     10.70   (adotado)
+      5 dB |    29.97    21.13    12.93 |     17.04 
+      8 dB |       --    27.08    13.64 |       -- 
+
+  Distâncias em km. A largura da transição é a diferença entre
+  os pontos de 0,90 e 0,10, e mede o quanto a incerteza espalha
+  a degradação ao longo da aproximação.
+  '--' indica que a curva não atinge o valor dentro do horizonte
+  de rádio, isto é, a negação já não é certa em distância alguma.
+
+  LEITURA. O ponto de P = 0,10 — a distância a partir da qual a
+  negação é praticamente certa — é POUCO sensível: varia menos de
+  5 % entre 0 e 3 dB. Já o ponto de P = 0,90 quase dobra na mesma
+  faixa. A variabilidade, portanto, não desloca o limiar duro da
+  negação; ela antecipa o INÍCIO da degradação e alarga a zona de
+  incerteza. Sob sigma exagerado (8 dB) até o ponto de 0,10 se move
+  de forma perceptível, de modo que a conclusão é de robustez na
+  faixa plausível, e não de independência em relação ao parâmetro.

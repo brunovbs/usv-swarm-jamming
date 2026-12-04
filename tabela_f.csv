@@ -1,0 +1,31 @@
+grandeza;parametro;valor;unidade
+escalas de tempo;duracao_quadro;83.3333;ms
+escalas de tempo;periodo_varredura;75.0000;ms
+escalas de tempo;varreduras_por_quadro;1.1111;-
+escalas de tempo;tempo_interacao;1500.0000;us
+escalas de tempo;cobertura_exigida;833.3333;us
+escalas de tempo;duracao_bit;416.6667;us
+confronto;penalidade_reconstruida;-3.5218;dB
+confronto;penalidade_adotada;-3.5000;dB
+confronto;desvio;-0.0218;dB
+confronto;fracao_borda;0.4444;-
+confronto;extensao_acima_limiar;833.3333;us
+confronto;penalidade_barragem;-20.0000;dB
+fase aleatoria;p_quadro_corrompido;1.000000;-
+fase aleatoria;bits_por_quadro;1.105580;-
+fase aleatoria;passagens_por_quadro;1.111120;-
+periodo;T_40ms_penalidade;-inf;dB
+periodo;T_50ms_penalidade;-7.7815;dB
+periodo;T_60ms_penalidade;-5.1491;dB
+periodo;T_70ms_penalidade;-3.9280;dB
+periodo;T_75ms_penalidade;-3.5218;dB
+periodo;T_80ms_penalidade;-3.1951;dB
+periodo;T_83ms_penalidade;-3.0278;dB
+banda instantanea;B_50kHz_penalidade;-5.5630;dB
+banda instantanea;B_100kHz_penalidade;-4.1017;dB
+banda instantanea;B_200kHz_penalidade;-3.5218;dB
+banda instantanea;B_400kHz_penalidade;-3.2585;dB
+banda instantanea;B_1000kHz_penalidade;-6.9897;dB
+banda instantanea;B_5000kHz_penalidade;-13.9794;dB
+banda instantanea;otimo_banda;422.1;kHz
+banda instantanea;otimo_penalidade;-3.2452;dB

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "usv-swarm-jamming: link-budget and Monte Carlo model of jamming against the intra-swarm link of unmanned surface vehicles"
+type: software
+authors:
+  - family-names: "Borges da Silva"
+    given-names: "Bruno Vieira"
+    affiliation: "Centro de Instrução Almirante Alexandrino (CIAA), Brazilian Navy"
+    orcid: "https://orcid.org/0009-0009-9223-6099"
+version: "1.0.0"
+license: GPL-3.0-only
+repository-code: "https://github.com/brunovbs/usv-swarm-jamming"
+keywords:
+  - electronic warfare
+  - jamming
+  - unmanned surface vehicles
+  - swarm
+  - Monte Carlo simulation
+  - network connectivity

@@ -1,0 +1,145 @@
+TESTE UNITÁRIO DA ANÁLISE DE CONECTIVIDADE DO GRAFO
+==========================================================================
+Verificação exaustiva: as 64 configurações possíveis são examinadas
+uma a uma, sem amostragem. Não há aleatoriedade neste arquivo.
+
+==========================================================================
+A. CONFRONTO COM RESULTADOS COMBINATÓRIOS CONHECIDOS
+==========================================================================
+Quatro nós e seis arestas possíveis produzem 64 configurações. Os
+números abaixo são resultados clássicos de teoria dos grafos, e não
+valores produzidos por este trabalho.
+
+  [OK  ] A tabela cobre exatamente 64 configurações
+           tamanhos: 64 e 64
+  [OK  ] Grafos rotulados conexos de 4 vértices = 38
+           contados 38; sequência A001187 (1, 1, 1, 4, 38, 728, ...)
+  [OK  ] Árvores geradoras de K4 = 16 (fórmula de Cayley, n^(n−2))
+           contadas 16
+  [OK  ] Distribuição de conexos por número de arestas
+           obtido {0: 0, 1: 0, 2: 0, 3: 16, 4: 15, 5: 6, 6: 1}
+           Justificativa dos valores: com 2 arestas ou menos não há
+           como alcançar 4 nós. Com 3, os conexos são exatamente as
+           árvores geradoras. Com 4 ou mais, nenhum grafo de 4 nós
+           pode ser desconexo: nó isolado deixaria no máximo 3 arestas
+           entre os outros três, e partição 2-2 deixaria no máximo 2.
+  [OK  ] Exatamente uma configuração sem enlace algum
+           contadas 1, e a de índice 0 é True
+  [OK  ] Grafo completo é conexo
+  [OK  ] Grafo vazio não é conexo
+  [OK  ] Monotonicidade: acrescentar aresta nunca desconecta
+  [OK  ] Recíproca: retirar aresta nunca conecta
+
+==========================================================================
+B. CASOS NOMEADOS, CONFERÍVEIS À MÃO
+==========================================================================
+Nós: F (frente), L (bombordo), R (boreste), B (retaguarda).
+As duas DIAGONAIS do losango são F-B e L-R; as outras quatro arestas
+formam o ANEL. Os três primeiros casos são os marcos de grafo que a
+Etapa 1 reporta.
+
+  [OK  ] Formação íntegra (seis enlaces)
+           conexo=True (esperado True) · componentes=1 (esperado 1) · todos isolados=False (esperado False) · partição=[['B', 'F', 'L', 'R']]
+  [OK  ] Perdida uma diagonal (F-B)
+           conexo=True (esperado True) · componentes=1 (esperado 1) · todos isolados=False (esperado False) · partição=[['B', 'F', 'L', 'R']]
+  [OK  ] Só o anel — perdidas as duas diagonais
+           conexo=True (esperado True) · componentes=1 (esperado 1) · todos isolados=False (esperado False) · partição=[['B', 'F', 'L', 'R']]
+  [OK  ] Estrela centrada em F (árvore geradora)
+           conexo=True (esperado True) · componentes=1 (esperado 1) · todos isolados=False (esperado False) · partição=[['B', 'F', 'L', 'R']]
+  [OK  ] Caminho F-L-B-R (árvore geradora)
+           conexo=True (esperado True) · componentes=1 (esperado 1) · todos isolados=False (esperado False) · partição=[['B', 'F', 'L', 'R']]
+  [OK  ] Triângulo F-L-R, com B isolado
+           conexo=False (esperado False) · componentes=2 (esperado 2) · todos isolados=False (esperado False) · partição=[['F', 'L', 'R'], ['B']]
+  [OK  ] Dois pares desligados entre si: F-L e R-B
+           conexo=False (esperado False) · componentes=2 (esperado 2) · todos isolados=False (esperado False) · partição=[['F', 'L'], ['B', 'R']]
+  [OK  ] Um único enlace sobrevivente: F-L
+           conexo=False (esperado False) · componentes=3 (esperado 3) · todos isolados=False (esperado False) · partição=[['F', 'L'], ['R'], ['B']]
+  [OK  ] Nenhum enlace — todos os USVs isolados
+           conexo=False (esperado False) · componentes=4 (esperado 4) · todos isolados=True (esperado True) · partição=[['F'], ['L'], ['R'], ['B']]
+
+  Observação sobre o anel: a formação em losango tolera a perda das
+  DUAS diagonais e permanece coordenada, porque o anel de quatro
+  arestas ainda liga todos os nós. É o marco de grafo mais relevante
+  do trabalho, e a tabela o confirma.
+  [OK  ] As componentes formam sempre uma partição legítima dos quatro nós
+
+==========================================================================
+C. EQUIVALÊNCIA ENTRE AS DUAS IMPLEMENTAÇÕES
+==========================================================================
+A Etapa 1 percorre o grafo por nomes de nó; a Etapa 2 consulta a
+tabela pré-computada de 64 posições, por razão de desempenho. São
+duas implementações do mesmo conceito, e é entre elas que divergência
+silenciosa se alojaria. Confrontam-se as 64 configurações, uma a uma,
+e ainda contra uma terceira implementação escrita neste arquivo.
+
+  [OK  ] Conectividade: tabela vetorizada == funções de grafo, nas 64
+           divergências em []
+  [OK  ] Isolamento total: tabela vetorizada == funções de grafo, nas 64
+           divergências em []
+  [OK  ] Conectividade: tabela vetorizada == implementação independente
+           divergências em []
+  [OK  ] Ida e volta entre índice de configuração e lista de arestas
+
+==========================================================================
+D. CORRESPONDÊNCIA ENTRE AS DUAS ORDENAÇÕES DE PARES
+==========================================================================
+A Etapa 1 usa PARES, combinações dos nomes; a Etapa 2 usa IDX_PARES,
+combinações dos índices. Se as ordens divergissem, o bit b da
+configuração designaria enlaces diferentes nas duas etapas, e o erro
+não produziria exceção alguma — apenas resultados errados.
+
+  [OK  ] IDX_PARES é a combinação canônica de 4 índices dois a dois
+           IDX_PARES=[(0, 1), (0, 2), (0, 3), (1, 2), (1, 3), (2, 3)]
+  [OK  ] São seis pares, o número de arestas de K4
+  [OK  ] IDX_PARES traduzido por NOS reproduz PARES, na mesma ordem
+           traduzido=[('F', 'L'), ('F', 'R'), ('F', 'B'), ('L', 'R'), ('L', 'B'), ('R', 'B')]
+           correspondência bit a bit: b0=F-L · b1=F-R · b2=F-B · b3=L-R · b4=L-B · b5=R-B
+
+==========================================================================
+E. COINCIDÊNCIA GEOMÉTRICA ENTRE AS DUAS FORMAÇÕES
+==========================================================================
+A Etapa 1 constrói o losango por formacao_diamante; a Etapa 2 o
+reconstrói dentro de rodadas_vetorizadas. Ambas devem produzir as
+mesmas posições, inclusive sob rotação de proa.
+
+  [OK  ] Posições coincidem sob proa de +0°
+           desvio máximo 0.000e+00 m
+  [OK  ] Posições coincidem sob proa de +10°
+           desvio máximo 0.000e+00 m
+  [OK  ] Posições coincidem sob proa de -25°
+           desvio máximo 0.000e+00 m
+  [OK  ] Posições coincidem sob proa de +90°
+           desvio máximo 0.000e+00 m
+  [OK  ] Os quatro lados do losango medem o espaçamento
+           lados = ['200.000', '200.000', '200.000', '200.000'] m, esperado 200.0 m
+  [OK  ] As duas diagonais medem espaçamento × √2
+           diagonais = ['282.843', '282.843'] m, esperado 282.843 m
+  [OK  ] O centro do losango está à distância declarada do interferidor
+  [OK  ] O vértice F é o mais próximo do interferidor
+           F a 11.8586 km, B a 12.1414 km
+
+==========================================================================
+F. RESSALVA DE NOMENCLATURA APURADA PELO TESTE
+==========================================================================
+A função totalmente_isolado devolve verdadeiro quando NENHUM enlace
+sobrevive, isto é, quando TODOS os quatro USVs estão isolados — e não
+quando ALGUM deles está. Verificado abaixo. A métrica reportada pela
+Etapa 2 deve, portanto, ser lida como P(todos os USVs isolados).
+
+  [OK  ] Com um único nó isolado, totalmente_isolado é FALSO
+           configuração: triângulo F-L-R com B isolado
+  [OK  ] Sem enlace algum, totalmente_isolado é VERDADEIRO
+           Para registro: das 64 configurações, 23 têm ao menos
+           um nó isolado, contra 1 em que todos estão. São métricas
+           distintas, e o documento não deve confundi-las.
+
+==========================================================================
+RESULTADO
+==========================================================================
+  36 asserções executadas, TODAS APROVADAS.
+
+  A análise de conectividade do grafo fica verificada por
+  procedimento independente. Registre-se a natureza: é verificação
+  de matemática discreta contra resultados combinatórios
+  publicados, e não validação física — categoria à qual a análise
+  de grafo não pertence.

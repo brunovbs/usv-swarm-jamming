@@ -1,0 +1,68 @@
+ETAPA 1 — SIMULAÇÃO DETERMINÍSTICA
+==============================================================================
+
+EL-2 / espaçamento 50 m
+  sinal recebido : lateral   -48.7 dBm  |  diagonal   -51.7 dBm
+  limiar (P_rx+3) : lateral   -45.7 dBm  |  diagonal   -48.7 dBm
+  MARCOS DA APROXIMAÇÃO
+    primeira diagonal negada ..   4.25 km
+    apenas o anel remanescente    4.21 km
+    grafo fragmenta ...........   3.01 km
+    colapso total .............   2.98 km
+  (distâncias ao centro da formação; H: etapa limitada pelo horizonte)
+  alcance de negação (perda de conectividade, centro) : 3.01 km
+
+EL-3 / espaçamento 50 m
+  sinal recebido : lateral   -41.2 dBm  |  diagonal   -44.2 dBm
+  limiar (P_rx+3) : lateral   -38.2 dBm  |  diagonal   -41.2 dBm
+  MARCOS DA APROXIMAÇÃO
+    primeira diagonal negada ..   4.25 km
+    apenas o anel remanescente    4.21 km
+    grafo fragmenta ...........   3.01 km
+    colapso total .............   2.98 km
+  (distâncias ao centro da formação; H: etapa limitada pelo horizonte)
+  alcance de negação (perda de conectividade, centro) : 3.01 km
+
+EL-2 / espaçamento 200 m
+  sinal recebido : lateral   -60.7 dBm  |  diagonal   -63.7 dBm
+  limiar (P_rx+3) : lateral   -57.7 dBm  |  diagonal   -60.7 dBm
+  MARCOS DA APROXIMAÇÃO
+    primeira diagonal negada ..  16.99 km
+    apenas o anel remanescente   16.85 km
+    grafo fragmenta ...........  12.05 km
+    colapso total .............  11.91 km
+  (distâncias ao centro da formação; H: etapa limitada pelo horizonte)
+  alcance de negação (perda de conectividade, centro) : 12.05 km
+
+EL-3 / espaçamento 200 m
+  sinal recebido : lateral   -53.2 dBm  |  diagonal   -56.3 dBm
+  limiar (P_rx+3) : lateral   -50.2 dBm  |  diagonal   -53.3 dBm
+  MARCOS DA APROXIMAÇÃO
+    primeira diagonal negada ..  16.99 km
+    apenas o anel remanescente   16.85 km
+    grafo fragmenta ...........  12.05 km
+    colapso total .............  11.91 km
+  (distâncias ao centro da formação; H: etapa limitada pelo horizonte)
+  alcance de negação (perda de conectividade, centro) : 12.05 km
+
+EL-2 / espaçamento 500 m
+  sinal recebido : lateral   -68.7 dBm  |  diagonal   -71.7 dBm
+  limiar (P_rx+3) : lateral   -65.7 dBm  |  diagonal   -68.7 dBm
+  MARCOS DA APROXIMAÇÃO
+    primeira diagonal negada .. 32.13 (H) km
+    apenas o anel remanescente  31.78 (H) km
+    grafo fragmenta ...........  30.14 km
+    colapso total .............  29.78 km
+  (distâncias ao centro da formação; H: etapa limitada pelo horizonte)
+  alcance de negação (perda de conectividade, centro) : 30.14 km
+
+EL-3 / espaçamento 500 m
+  sinal recebido : lateral   -61.2 dBm  |  diagonal   -64.2 dBm
+  limiar (P_rx+3) : lateral   -58.2 dBm  |  diagonal   -61.2 dBm
+  MARCOS DA APROXIMAÇÃO
+    primeira diagonal negada ..  32.56 km
+    apenas o anel remanescente   32.21 km
+    grafo fragmenta ...........  27.44 km
+    colapso total .............  27.08 km
+  (distâncias ao centro da formação; H: etapa limitada pelo horizonte)
+  alcance de negação (perda de conectividade, centro) : 27.44 km

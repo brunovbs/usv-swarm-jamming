@@ -1,0 +1,108 @@
+BLOCO F — VERIFICAÇÃO DA PENALIDADE DE VARREDURA
+==============================================================================
+ESCALAS DE TEMPO RECONSTRUÍDAS
+  duração do quadro        :    83.33 ms   (25 bytes a 2400 bps)
+  período de varredura T   :    75.00 ms
+  varreduras por quadro    :     1.11
+  tempo de interação       :   1500.0 µs   (3.60 tempos de bit)
+  cobertura exigida        :    833.3 µs   (2 tempos de bit)
+  duração de um bit        :    416.7 µs
+
+==========================================================================
+CONFRONTO COM O VALOR ADOTADO
+  penalidade reconstruída  :   -3.522 dB
+  penalidade adotada       :   -3.500 dB
+  desvio                   :   -0.022 dB
+  fração sobreposta na borda da janela : 0.4444
+  extensão acima do limiar :    833.3 µs   (2.000 tempos de bit)
+  penalidade da emissão contínua       : -20.00 dB
+  ganho da varredura sobre a contínua  : +16.48 dB
+  VEREDITO: CONFIRMA o valor adotado
+
+==========================================================================
+EFEITO DA FASE ALEATÓRIA ENTRE VARREDURA E QUADRO
+A derivação analítica admite a janela de cobertura CENTRADA na
+passagem. O interferidor, porém, não conhece o instante em que o
+quadro começa. Sorteando a fase uniformemente:
+
+  quadros sorteados                     : 200000
+  passagens por quadro (média)          : 1.111
+    com 1 passagem(ns) : 88.89 %
+    com 2 passagem(ns) : 11.11 %
+  bits inteiros corrompidos por quadro  : 1.106
+    com 1 bit(s) inteiro(s) : 89.44 %
+    com 2 bit(s) inteiro(s) : 10.56 %
+  P(ao menos um bit inteiro corrompido) : 1.0000
+
+  A cobertura de dois tempos de bit cumpre o que dela se
+  esperava: qualquer que seja a fase, ao menos um bit inteiro
+  fica integralmente sob interferência.
+
+==========================================================================
+COMPROMISSO DO PERÍODO DE VARREDURA
+    T (ms)   penalidade   interação  varreduras  folga (ms)
+      40.0        -inf dB     1.92 bit        2.08        43.3  INVIÁVEL
+      50.0       -7.78 dB     2.40 bit        1.67        33.3
+      60.0       -5.15 dB     2.88 bit        1.39        23.3
+      70.0       -3.93 dB     3.36 bit        1.19        13.3
+      75.0       -3.52 dB     3.60 bit        1.11         8.3  <- adotado
+      80.0       -3.20 dB     3.84 bit        1.04         3.3
+      83.0       -3.03 dB     3.98 bit        1.00         0.3
+
+  A cobertura exigida é sempre a mesma, por definição do critério;
+  o que varia é a POTÊNCIA necessária para sustentá-la. Períodos
+  longos varrem devagar, permanecem mais tempo sobre o canal e
+  exigem menos potência — mas encurtam a folga sobre a duração do
+  quadro, da qual depende a garantia de varrer todo quadro.
+  Abaixo de cerca de 42 ms o tempo de interação não alcança os dois
+  tempos de bit exigidos, e o critério torna-se INVIÁVEL a qualquer
+  potência. É o limite geométrico da permanência, aqui confirmado.
+
+==========================================================================
+ESCOLHA DA BANDA INSTANTÂNEA
+       banda   penalidade    interação  fração na borda
+      50 kHz       -5.56 dB       938 µs           0.2778
+     100 kHz       -4.10 dB      1125 µs           0.3889
+     200 kHz       -3.52 dB      1500 µs           0.4444  <- adotada
+     400 kHz       -3.26 dB      2250 µs           0.4722
+       1 MHz       -6.99 dB      4500 µs           0.2000
+       5 MHz      -13.98 dB     19500 µs           0.0400
+
+  Duas forças opostas. Alargar a banda instantânea prolonga a
+  passagem, mas dilui a potência: a fração aproveitada não pode
+  exceder a razão entre o canal e a banda instantânea. Estreitá-la
+  abaixo do canal concentra a potência, porém encurta a passagem
+  na mesma medida.
+
+  ACHADO QUE CONTRARIA A JUSTIFICATIVA ANTERIOR. Sob o critério de
+  DOIS tempos de bit, que é o adotado, o ótimo não está na
+  igualdade com o canal: fica em 422 kHz, com -3.25 dB, contra
+  -3.52 dB dos 200 kHz adotados. A diferença é de apenas 0.28 dB.
+  A justificativa registrada no documento — de que banda mais larga
+  é sempre pior — foi levantada sob o critério de UM tempo de bit,
+  em que 200 kHz de fato vence com folga (-1.41 dB contra
+  -3.01 dB dos 400 kHz). A passagem para dois tempos de bit
+  inverteu a ordem, e a escolha da banda não foi reexaminada.
+
+  RECOMENDAÇÃO: manter os 200 kHz e corrigir a justificativa. Os
+  0,3 dB de vantagem dos 400 kHz são desprezíveis diante da margem
+  de projeto de 10 dB, e os 200 kHz conservam duas qualidades que a
+  banda larga perde: a fração de potência aproveitada atinge a
+  unidade em sintonia perfeita, ao passo que com 400 kHz ela se
+  limita a 0,5; e a igualdade com o canal é hipótese de projeto
+  simples de enunciar e de defender. O que não se sustenta é a
+  afirmação de que a banda larga seja pior sob o critério vigente.
+
+==========================================================================
+ALCANCE DESTA VERIFICAÇÃO
+  VERIFICA a contabilidade tempo-frequência da varredura e o
+  efeito da fase aleatória, que a derivação analítica supunha
+  resolvido.
+  NÃO VERIFICA que dois tempos de bit corrompidos invalidem o
+  quadro: isso repousa na hipótese de ausência de correção
+  antecipada de erros, que nenhuma simulação deste trabalho
+  alcança.
+  NÃO VERIFICA a equivalência entre presença intermitente e
+  penalidade de potência contínua, que é hipótese de modelagem.
+  NÃO VERIFICA a probabilidade de erro de bit dada a relação
+  interferência/sinal de 3 dB, que depende da modulação.

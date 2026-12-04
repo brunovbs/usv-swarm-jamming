@@ -1,0 +1,52 @@
+BLOCO D — VALIDAÇÃO CRUZADA CONTRA O SHARC
+==============================================================================
+Referência: SHARC, simulador de estudos de compartilhamento e
+compatibilidade desenvolvido sob liderança da Anatel, aderente
+à Recomendação ITU-R M.2101.
+
+EL-1 e EL-3 — 2450 MHz
+     distância   este trabalho       SHARC     desvio
+       0.10 km        80.225 dB    80.233 dB   0.0082 dB
+       0.20 km        86.246 dB    86.254 dB   0.0082 dB
+       0.50 km        94.204 dB    94.213 dB   0.0082 dB
+       1.00 km       100.225 dB   100.233 dB   0.0082 dB
+       2.00 km       106.246 dB   106.254 dB   0.0082 dB
+       5.00 km       114.204 dB   114.213 dB   0.0082 dB
+      10.00 km       120.225 dB   120.233 dB   0.0082 dB
+      11.91 km       121.743 dB   121.752 dB   0.0082 dB
+      15.00 km       123.747 dB   123.755 dB   0.0082 dB
+      20.00 km       126.246 dB   126.254 dB   0.0082 dB
+      25.00 km       128.184 dB   128.192 dB   0.0082 dB
+      30.00 km       129.768 dB   129.776 dB   0.0082 dB
+
+EL-2 — 5800 MHz
+     distância   este trabalho       SHARC     desvio
+       0.10 km        87.710 dB    87.719 dB   0.0082 dB
+       0.20 km        93.731 dB    93.739 dB   0.0082 dB
+       0.50 km       101.690 dB   101.698 dB   0.0082 dB
+       1.00 km       107.710 dB   107.719 dB   0.0082 dB
+       2.00 km       113.731 dB   113.739 dB   0.0082 dB
+       5.00 km       121.690 dB   121.698 dB   0.0082 dB
+      10.00 km       127.710 dB   127.719 dB   0.0082 dB
+      11.91 km       129.229 dB   129.237 dB   0.0082 dB
+      15.00 km       131.232 dB   131.240 dB   0.0082 dB
+      20.00 km       133.731 dB   133.739 dB   0.0082 dB
+      25.00 km       135.669 dB   135.677 dB   0.0082 dB
+      30.00 km       137.253 dB   137.261 dB   0.0082 dB
+
+==============================================================================
+Desvio máximo em toda a faixa de 50 m a 35 km: 0.0082 dB
+Tolerância adotada: 0.10 dB
+VALIDAÇÃO: APROVADA
+==============================================================================
+
+NOTA SOBRE A EQUIVALÊNCIA DAS FORMULAÇÕES
+  O SHARC calcula a perda como 20*log10(d) + 20*log10(f) - 27,55, com
+  distância em metros e frequência em MHz. Este trabalho a calcula como
+  20*log10(4*pi*d/lambda). Reescrevendo a segunda nas mesmas unidades da
+  primeira, com c = 3,0e8 m/s, a constante resulta em -27,5582 dB.
+  Com o valor exato da velocidade da luz, seria de -27,5522 dB.
+  As formulações são, portanto, a mesma equação de Friis. A diferença
+  observada tem duas parcelas: 0,0060 dB do arredondamento da velocidade
+  da luz adotado neste trabalho e 0,0022 dB do arredondamento da
+  constante no SHARC, em sentido oposto.
