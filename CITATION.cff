@@ -8,6 +8,7 @@ authors:
     affiliation: "Centro de Instrução Almirante Alexandrino (CIAA), Brazilian Navy"
     orcid: "https://orcid.org/0009-0009-9223-6099"
 version: "1.0.0"
+doi: "10.5281/zenodo.24841276"
 license: GPL-3.0-only
 repository-code: "https://github.com/brunovbs/usv-swarm-jamming"
 keywords:

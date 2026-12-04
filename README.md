@@ -1,5 +1,7 @@
 # usv-swarm-jamming
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24841276.svg)](https://doi.org/10.5281/zenodo.24841276)
+
 Link-budget and Monte Carlo model of the denial, by a swept-frequency jammer, of the
 intra-swarm communication link of a swarm of four unmanned surface vehicles (USVs).
 
@@ -95,8 +97,11 @@ than the one on which the code was developed.
 
 ## Citation
 
-If you use this code, please cite it using the metadata in `CITATION.cff` (GitHub shows a
-"Cite this repository" button). Associated publications will be listed here once available.
+If you use this code, please cite it as:
+
+> Borges da Silva, B. V. (2026). *usv-swarm-jamming* (Version 1.0.0) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24841276
+
+The same metadata are in `CITATION.cff` (GitHub shows a "Cite this repository" button). Associated publications will be listed here once available.
 
 ## License
 
